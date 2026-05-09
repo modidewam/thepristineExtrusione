@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Management Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-block">
+      <img
+        class="brand-logo"
+        src="logo.jpeg"
+        alt="Pristine Extrusions Logo"
+      />
+      <div>
+        <h1>Pristine Extrusions</h1>
+        <p>Security Management Dashboard</p>
+      </div>
+    </div>
+    <div class="top-bar-note">
+      <div id="authUserLine" style="font-size: 13px; opacity: 0.95;"></div>
+      <button type="button" id="logoutBtn" class="secondary-btn no-print" style="margin-top: 8px;">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <button class="nav-btn active" data-target="visitor">Visitor Page</button>
+      <button class="nav-btn" data-target="inward">Inward Page</button>
+      <button class="nav-btn" data-target="outward">Outward Page</button>
+      <button class="nav-btn" id="usersNavBtn" data-target="users" style="display:none;">User Management</button>
+      <button class="nav-btn" id="adminDashBtn" style="display:none;">Admin Dashboard</button>
+    </aside>
+
+    <section class="content">
+      <div id="visitor" class="panel active">
+        <h2>Visitor Entry</h2>
+        <form  name="contact"  class="entry-form" data-form-type="Visitor" method="POST" data-netlify="true">
+          <div class="form-grid">
+            <label class="entry-number-label">
+              Visitor No :
+              <input type="text" name="entryNo" id="visitorEntryNo" readonly />
+            </label>
+            <label>
+              Name :
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              Phone :
+              <input type="tel" name="phone" required />
+            </label>
+            <label class="full-width">
+              Company Name :
+              <input type="text" name="company" required />
+            </label>
+            <label class="full-width">
+              Purpose of Visit :          
+              <input type="text" name="purpose" required />
+            </label>
+            <div class="full-width photo-capture-box">
+              <div class="photo-row">
+                <div>
+                  <p class="photo-title">Visitor Photo Capture <span class="required-note">Required</span></p>
+                  <div class="photo-preview-wrap">
+                    <video id="visitorVideo" class="photo-video" autoplay playsinline></video>
+                    <img id="visitorPhotoPreview" class="photo-preview" alt="Captured visitor photo preview" />
+                  </div>
+                </div>
+                <div>
+                  <p class="photo-title">Business Card Photo <span class="optional-note">Optional</span></p>
+                  <label class="upload-tile">
+                    <input type="file" name="businessCardPhoto" id="businessCardPhotoInput" accept="image/*" />
+                    <img id="businessCardPhotoPreview" class="photo-preview" alt="Business card preview" />
+                    <span>Choose Image</span>
+                  </label>
+                </div>
+              </div>
+              <input type="hidden" name="visitorPhotoData" id="visitorPhotoData" />
+              <input type="hidden" name="businessCardPhotoData" id="businessCardPhotoData" />
+              <div class="photo-actions no-print">
+                <button type="button" id="startCameraBtn" class="secondary-btn">Start Camera</button>
+                <button type="button" id="flipVisitorCameraBtn" class="secondary-btn" disabled>Flip Camera</button>
+                <button type="button" id="capturePhotoBtn" class="secondary-btn" disabled>Capture Photo</button>
+                <button type="button" id="retakePhotoBtn" class="secondary-btn" disabled>Retake</button>
+              </div>
+              <canvas id="visitorCanvas" class="photo-canvas"></canvas>
+            </div>
+          </div>
+          <button type="submit">Add Visitor Entry</button>
+        </form>
+
+        <div class="log-group panel-log">
+          <h3>Visitor Entry Logs</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sr No</th>
+                  <th>Details</th>
+                  <th>Created At</th>
+                  <th class="no-print">Action</th>
+                </tr>
+              </thead>
+              <tbody id="visitorLogBody">
+                <tr>
+                  <td colspan="4" class="empty-row">No visitor entries yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="inward" class="panel">
+        <h2>Inward Entry</h2>
+        <form  name="contact" class="entry-form" data-form-type="Inward" method="POST" data-netlify="true">
+          <div class="form-grid">
+            <label class="entry-number-label">
+              Inward No :
+              <input type="text" name="entryNo" id="inwardEntryNo" readonly />
+            </label>
+            <label>
+              Party Name :
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              Driver Name :
+              <input type="text" name="driverName" required />
+            </label>
+            <label>
+              Vehicle Number :
+              <input type="text" name="vehicle" required />
+            </label>
+            <label>
+              Driver No. :
+              <input type="tel" name="driverNo" required />
+            </label>
+            <label>
+              Weight :
+              <input type="number" name="weight" min="0" step="0.01" required />
+            </label>
+            <label>
+              Material Type :
+              <select name="material" required>
+                <option value="">Select material</option>
+                <option value="scrap">Scrap</option>
+                <option value="gas">Gas</option>
+                <option value="dross">Dross</option>
+                <option value="packing">Packing Material</option>
+                <option value="raw-material">Raw Material</option>
+                <option value="tools">Tools</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+            <label>
+              Unit :
+              <select name="unit" required>
+                <option value="">Select unit</option>
+                <option value="kg">kg</option>
+                <option value="ton">ton</option>
+                <option value="piece">piece</option>
+                <option value="box">box</option>
+                <option value="cylinder">cylinder</option>
+              </select>
+            </label>
+            <label class="full-width">
+              Company Name :
+              <input type="text" name="company" required />
+            </label>
+            <label class="full-width">
+              End User / Department :
+              <input type="text" name="endUserDepartment" maxlength="16" required />
+            </label>
+            <div class="full-width photo-capture-box">
+              <div class="photo-row">
+                <div>
+                  <p class="photo-title">Inward Photo Capture <span class="optional-note">Optional</span></p>
+                  <div class="photo-preview-wrap">
+                    <video id="inwardVideo" class="photo-video" autoplay playsinline></video>
+                    <img id="inwardPhotoPreview" class="photo-preview" alt="Captured inward photo preview" />
+                  </div>
+                </div>
+                <div>
+                  <p class="photo-title">Self Weight Slip <span class="optional-note">Optional</span></p>
+                  <label class="upload-tile">
+                    <input type="file" name="selfWeightSlip" id="selfWeightSlipInput" accept="image/*" />
+                    <img id="selfWeightSlipPreview" class="photo-preview" alt="Self weight slip preview" />
+                    <span>Choose Image</span>
+                  </label>
+                </div>
+                <div>
+                  <p class="photo-title">External Weight Scale Slip <span class="optional-note">Optional</span></p>
+                  <label class="upload-tile">
+                    <input type="file" name="externalWeightSlip" id="externalWeightSlipInput" accept="image/*" />
+                    <img id="externalWeightSlipPreview" class="photo-preview" alt="External weight slip preview" />
+                    <span>Choose Image</span>
+                  </label>
+                </div>
+              </div>
+              <input type="hidden" name="inwardPhotoData" id="inwardPhotoData" />
+              <input type="hidden" name="selfWeightSlipData" id="selfWeightSlipData" />
+              <input type="hidden" name="externalWeightSlipData" id="externalWeightSlipData" />
+              <div class="photo-actions no-print">
+                <button type="button" id="startInwardCameraBtn" class="secondary-btn">Start Camera</button>
+                <button type="button" id="flipInwardCameraBtn" class="secondary-btn" disabled>Flip Camera</button>
+                <button type="button" id="captureInwardPhotoBtn" class="secondary-btn" disabled>Capture Photo</button>
+                <button type="button" id="retakeInwardPhotoBtn" class="secondary-btn" disabled>Retake</button>
+              </div>
+              <canvas id="inwardCanvas" class="photo-canvas"></canvas>
+            </div>
+          </div>
+          <button type="submit">Add Inward Entry</button>
+        </form>
+
+        <div class="log-group panel-log">
+          <h3>Inward Entry Logs</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sr No</th>
+                  <th>Details</th>
+                  <th>Created At</th>
+                  <th class="no-print">Action</th>
+                </tr>
+              </thead>
+              <tbody id="inwardLogBody">
+                <tr>
+                  <td colspan="4" class="empty-row">No inward entries yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="outward" class="panel">
+        <h2>Outward Entry</h2>
+        <form name="contact" class="entry-form" data-form-type="Outward" method="POST" data-netlify="true">
+          <div class="form-grid">
+            <label>
+              Name :
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              Phone :
+              <input type="tel" name="phone" required />
+            </label>
+            <label>
+              Vehicle Details :
+              <input type="text" name="vehicle" required />
+            </label>
+            <label>
+              Material :
+              <input type="text" name="material" required />
+            </label>
+            <label>
+              Weight :
+              <input type="number" name="weight" min="0" step="0.01" required />
+            </label>
+            <label>
+              Unit :
+              <select name="unit" required>
+                <option value="">Select unit</option>
+                <option value="kg">kg</option>
+                <option value="ton">ton</option>
+                <option value="piece">piece</option>
+                <option value="box">box</option>
+              </select>
+            </label>
+            <label class="full-width">
+              Company Name :
+              <input type="text" name="company" required />
+            </label>
+            <label class="full-width">
+              From :
+              <input type="text" name="fromDetails" required />
+            </label>
+            <label class="full-width">
+              To :
+              <input type="text" name="toDetails" required />
+            </label>
+            <div class="full-width photo-capture-box">
+              <p class="photo-title">Outward Photo Capture</p>
+              <div class="photo-preview-wrap">
+                <video id="outwardVideo" class="photo-video" autoplay playsinline></video>
+                <img id="outwardPhotoPreview" class="photo-preview" alt="Captured outward photo preview" />
+              </div>
+              <input type="hidden" name="outwardPhotoData" id="outwardPhotoData" />
+              <div class="photo-actions no-print">
+                <button type="button" id="startOutwardCameraBtn" class="secondary-btn">Start Camera</button>
+                <button type="button" id="flipOutwardCameraBtn" class="secondary-btn" disabled>Flip Camera</button>
+                <button type="button" id="captureOutwardPhotoBtn" class="secondary-btn" disabled>Capture Photo</button>
+                <button type="button" id="retakeOutwardPhotoBtn" class="secondary-btn" disabled>Retake</button>
+              </div>
+              <canvas id="outwardCanvas" class="photo-canvas"></canvas>
+            </div>
+          </div>
+          <button type="submit">Add Outward Entry</button>
+        </form>
+
+        <div class="log-group panel-log">
+          <h3>Outward Entry Logs</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sr No</th>
+                  <th>Details</th>
+                  <th>Created At</th>
+                  <th class="no-print">Action</th>
+                </tr>
+              </thead>
+              <tbody id="outwardLogBody">
+                <tr>
+                  <td colspan="4" class="empty-row">No outward entries yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="users" class="panel">
+        <h2>User Management</h2>
+        <p style="margin-top:-6px; color:#4b5870; font-size:14px;">
+          Admin only: add or remove login users.
+        </p>
+
+        <div class="photo-capture-box" style="background:#fff;">
+          <p class="photo-title">Add New User</p>
+          <form name="contact" id="addUserForm" class="user-form" style="max-width:520px;" method="POST" data-netlify="true">
+            <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
+              <label>
+                Username
+                <input type="text" name="username" required />
+              </label>
+              <label>
+                Role
+                <select name="role" required>
+                  <option value="user">User</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </label>
+              <label class="full-width">
+                Password
+                <input type="password" name="password" required />
+              </label>
+            </div>
+            <button type="submit">Add User</button>
+          </form>
+          <div id="userFormMsg" style="margin-top:10px; font-size:14px;"></div>
+        </div>
+
+        <div class="log-group panel-log">
+          <h3>Existing Users</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Role</th>
+                  <th>Created At</th>
+                  <th class="no-print">Action</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <tr>
+                  <td colspan="4" class="empty-row">No users found.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
